@@ -1,0 +1,14 @@
+<Project>
+
+  <!-- Configuración común de compilación. Va en la raíz del repositorio, junto a la solución. -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Company>MWZ Systems</Company>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

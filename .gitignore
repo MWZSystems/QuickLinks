@@ -17,3 +17,6 @@ appsettings.*.local.json
 *.pubxml.user
 *.pfx
 .env
+
+# Permisos personales de Claude Code
+.claude/settings.local.json
