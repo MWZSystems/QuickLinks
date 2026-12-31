@@ -110,3 +110,8 @@
 /* Medidas fijas de administración, sin estilos en línea */
 .admin-cell-detail { max-width: 340px; }
 .thumb-logo { width: 64px; height: 64px; }
+
+/* Icono de QuickLinks en pantalla de carga y menu movil */
+.mwz-carga-caja::before { content: ""; flex: none; width: 2.25rem; height: 2.25rem; border-radius: .5rem; background: url("../favicon.svg") center/contain no-repeat; }
+#mwz-menu .offcanvas-header .fw-bold { display: inline-flex; align-items: center; gap: .55rem; }
+#mwz-menu .offcanvas-header .fw-bold::before { content: ""; flex: none; width: 1.75rem; height: 1.75rem; border-radius: .38rem; background: url("../favicon.svg") center/contain no-repeat; }
