@@ -4,39 +4,46 @@
     MwzShell.Use(Context, MwzLibraries.Validation);
     var settings = await SettingsService.GetAsync();
 }
-<div class="login-wrapper">
-    <div class="login-card">
-        <div class="login-brand"><partial name="_Brand" model="settings" /></div>
-        <h1 class="h5 text-center mb-4"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>Administración</h1>
-
-        <form asp-action="Login" method="post" data-mwz-texto-carga="Entrando…" novalidate>
-            <input type="hidden" asp-for="ReturnUrl" />
-
-            <div class="mb-3">
-                <label asp-for="UserName" class="form-label"></label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
-                    <input asp-for="UserName" class="form-control" autocomplete="username" autofocus />
-                </div>
-                <span asp-validation-for="UserName" class="text-danger small"></span>
+<div class="mwz-login-wrap mwz-login-ql">
+    <div class="mwz-login-card">
+        <aside class="mwz-login-hero">
+            <div class="mwz-login-brand"><partial name="_Brand" model="settings" /></div>
+            <div class="mwz-login-hero-copy">
+                <span class="mwz-login-eyebrow">PORTAL DE APLICACIONES</span>
+                <h2>Todas tus herramientas en un solo lugar</h2>
+                <p>Administra accesos, categorías, avisos y enlaces corporativos desde el centro de control.</p>
             </div>
-            <div class="mb-4">
-                <label asp-for="Password" class="form-label"></label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-key" aria-hidden="true"></i></span>
-                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+        </aside>
+        <section class="mwz-login-form-pane">
+            <span class="mwz-login-kicker">ADMINISTRACIÓN</span>
+            <h1 class="h4 mb-1"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>Iniciar sesión</h1>
+            <p class="mwz-login-intro">Ingresa con tu cuenta de administrador de QuickLinks.</p>
+            <form asp-action="Login" method="post" data-mwz-texto-carga="Entrando…" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+                        <input asp-for="UserName" class="form-control" autocomplete="username" autofocus />
+                    </div>
+                    <span asp-validation-for="UserName" class="text-danger small"></span>
                 </div>
-                <span asp-validation-for="Password" class="text-danger small"></span>
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-key" aria-hidden="true"></i></span>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 mwz-login-submit" data-mwz-accion="enviar"><i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Entrar</button>
+            </form>
+            <div class="text-center mt-3">
+                <a asp-controller="Home" asp-action="Index" class="small">Volver al portal</a>
             </div>
-            <button type="submit" class="btn w-100 py-2" data-mwz-accion="enviar"><i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Entrar</button>
-        </form>
-
-        <div class="text-center mt-3">
-            <a asp-controller="Home" asp-action="Index" class="small">Volver al portal</a>
-        </div>
+        </section>
     </div>
 </div>
-
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
