@@ -19,22 +19,52 @@
     var current = menu.FirstOrDefault(m => m.Controller == controller);
     var pageTitle = ViewData["Title"] as string;
 
-    var items = menu.Select(m => new MwzMenuItem(m.Label, Url.Action("Index", m.Controller)!, m.Icon, m.Controller == controller)
+    MwzMenuItem MenuLink(string ctrl, string label, string icon, string hint) =>
+        new(label, Url.Action("Index", ctrl)!, icon, ctrl == controller) { Hint = hint };
+
+    List<MwzMenuItem> adminChildren =
+    [
+        MenuLink("Users", "Usuarios", "people", "Quién puede administrar"),
+        MenuLink("Settings", "Configuración general", "gear", "Marca, portal, avisos, seguridad, imágenes y regional"),
+        .. SettingsSection.All.Select(p => new MwzMenuItem(p.Title, Url.Action(p.Action, "Settings")!, p.Icon.Replace("bi-", ""), controller == "Settings" && p.Action == action))
+    ];
+
+    var items = new List<MwzMenuItem>
     {
-        Hint = m.Hint,
-        // Las secciones de configuración solo se despliegan mientras se está en Configuración.
-        Children = m.Controller == "Settings" && controller == "Settings"
-            ? SettingsSection.All
-                .Select(p => new MwzMenuItem(p.Title, Url.Action(p.Action, "Settings")!, p.Icon.Replace("bi-", ""), p.Action == action))
-                .ToList()
-            : []
-    }).ToList();
-    items.Add(new("Ir al portal", Url.Action("Index", "Home")!, "house") { SeparatorBefore = true });
-    items.Add(new("Guía de uso", "~/docs/QuickLinks-Guia-de-uso.pptx", "file-earmark-slides")
-    {
-        Download = true,
-        Hint = "Presentación con capturas para usuarios y administradores"
-    });
+        MenuLink("Summary", "Resumen", "speedometer2", "Totales del portal en este momento"),
+        new("Portal", "", "window-stack")
+        {
+            Children =
+            [
+                MenuLink("Applications", "Aplicaciones", "window-stack", "Enlaces que aparecen en el portal"),
+                MenuLink("Categories", "Categorías", "tags", "Secciones de colores del portal"),
+                MenuLink("Groups", "Grupos", "collection", "Agrupaciones que cruzan categorías")
+            ]
+        },
+        new("Ubicaciones", "", "geo-alt")
+        {
+            Children =
+            [
+                MenuLink("Sites", "Sitios", "geo-alt", "Plantas o ubicaciones"),
+                MenuLink("Buildings", "Edificios", "building", "Edificios de cada sitio")
+            ]
+        },
+        new("Comunicación", "", "megaphone")
+        {
+            Children =
+            [
+                MenuLink("Advices", "Avisos", "megaphone", "Mensajes de la franja de avisos"),
+                MenuLink("Maintenances", "Mantenimientos", "tools", "Ventanas que bloquean una aplicación")
+            ]
+        },
+        new("Administración", "", "gear") { Children = adminChildren },
+        new("Ir al portal", Url.Action("Index", "Home")!, "house") { SeparatorBefore = true },
+        new("Guía de uso", "~/docs/QuickLinks-Guia-de-uso.pptx", "file-earmark-slides")
+        {
+            Download = true,
+            Hint = "Presentación con capturas para usuarios y administradores"
+        }
+    };
 
     ViewData[MwzShell.ViewDataKey] = new MwzShell
     {
