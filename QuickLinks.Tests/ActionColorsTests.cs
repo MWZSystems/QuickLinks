@@ -67,7 +67,8 @@ public class ActionColorsTests : IClassFixture<ActionColorsTests.App>
         Assert.Matches(@"class=""btn px-4 btn-primary""[^>]*><i[^>]*></i>Guardar", form);
         Assert.Matches(@"class=""btn btn-danger""[^>]*><i[^>]*></i>Cancelar</a>", form);
         Assert.Matches(@"class=""btn btn-primary""[^>]*><i[^>]*></i>Nueva aplicaci", await _app.GetAsync("/Applications"));
-        Assert.Matches(@"class=""btn w-100 py-2 btn-primary""", await _app.GetAsync("/Account/Login", anonymous: true));
+        // El botón de entrar es azul; el orden de sus clases no importa (el color se pone al final).
+        Assert.Matches(@"class=""(?=[^""]*\bmwz-login-submit\b)(?=[^""]*\bbtn-primary\b)[^""]*""", await _app.GetAsync("/Account/Login", anonymous: true));
 
         // Portal: «Entendido» acepta (azul); en «quitar de fijadas», «Cancelar» va en rojo y «Quitar» también.
         var portal = await _app.GetAsync("/");
