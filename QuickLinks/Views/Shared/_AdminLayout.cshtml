@@ -45,6 +45,7 @@
         AppName = settings.AppName,
         Theme = "quicklinks",
         PrimaryColor = Branding.SafeColor(settings.PrimaryColor),
+        Navigation = MwzNavigation.SideCompact,
         HomeUrl = Url.Action("Index", "Home")!,
         Menu = items,
         UserName = User.Identity?.Name,
@@ -59,6 +60,8 @@
 }
 @section Head {
     <partial name="_Favicon" model="settings" />
+    <link rel="stylesheet" href="~/css/mwz-moderno.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/identidad.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 }
@@ -79,9 +82,16 @@
 {
     <p class="admin-subtitle">@current.Hint</p>
 }
+<template id="lista-herramientas">
+    <div class="lista-herramientas">
+        <details class="lista-columnas"><summary class="btn btn-sm btn-outline-secondary"><i class="bi bi-layout-three-columns" aria-hidden="true"></i> <span data-texto="Columnas" data-una="oculta" data-varias="ocultas">Columnas</span></summary><div class="lista-opciones" role="group" aria-label="Columnas"></div></details>
+        <button type="button" class="btn btn-sm btn-outline-secondary lista-completa"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> <span data-texto="Pantalla completa" data-salir="Salir de pantalla completa">Pantalla completa</span></button>
+    </div>
+</template>
 @RenderBody()
 @section Scripts {
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/admin.js" asp-append-version="true"></script>
+    <script src="~/js/listas.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 }

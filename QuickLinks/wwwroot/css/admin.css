@@ -263,3 +263,54 @@
   font-size: .75rem;
   color: var(--ql-muted);
 }
+
+/* Diseño moderno (2026-12-30): herramientas de tabla y pantalla completa encima de la barra (1020) y debajo de avisos (1035). */
+.lista-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.lista-columnas { position: relative; }
+.lista-columnas > summary { list-style: none; }
+.lista-columnas > summary::-webkit-details-marker { display: none; }
+.lista-opciones {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .25rem);
+  z-index: 20;
+  min-width: 13rem;
+  padding: .5rem .75rem;
+  background: #fff;
+  border: 1px solid var(--ql-border);
+  border-radius: var(--id-radio-campo);
+  box-shadow: 0 .6rem 1.75rem rgba(31, 41, 51, .16);
+}
+.lista-opciones label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lista-ampliada {
+  position: fixed;
+  inset: 0;
+  z-index: 1030;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  background: var(--bs-body-bg);
+}
+.lista-ampliada-abierta { overflow: hidden; }
+@media (max-width: 767.98px) {
+  .tabla-marco:has(.tabla-fichas) { overflow: visible; }
+  .lista-herramientas { justify-content: flex-start; }
+  .lista-opciones { right: auto; left: 0; }
+}
+@media print {
+  .lista-ampliada { position: static; overflow: visible; }
+  .lista-herramientas { display: none; }
+}

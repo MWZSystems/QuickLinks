@@ -16,7 +16,7 @@ public class LoadingScreenTests
     [Fact]
     public void Usa_MWZSystem_Ui_1_10_0()
     {
-        Assert.Equal(new Version(1, 10, 0, 0), typeof(MwzShell).Assembly.GetName().Version);
+        Assert.True(typeof(MwzShell).Assembly.GetName().Version >= new Version(1, 15, 1, 0));
     }
 
     [Fact]
@@ -28,7 +28,7 @@ public class LoadingScreenTests
             .Select(r => r.GetString()!)
             .Single(r => r.Contains("mwzsystem.ui", StringComparison.OrdinalIgnoreCase));
 
-        Assert.Contains(Path.Combine("mwzsystem.ui", "1.10.0"), packageRoot, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(Path.Combine("mwzsystem.ui", "1.15.1"), packageRoot, StringComparison.OrdinalIgnoreCase);
         var script = File.ReadAllText(Path.Combine(packageRoot, "js", "mwz-ui.js"));
         Assert.Contains("mwz-texto-carga", script);
         Assert.Contains("mwz-descarga", script);

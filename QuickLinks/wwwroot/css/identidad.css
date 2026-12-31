@@ -1,0 +1,10 @@
+/* Identidad de QuickLinks: portal de accesos. El color lo elige cada cliente; Atkinson Hyperlegible.
+   Barra blanca y tarjetas grandes: el contenido son los accesos. */
+body {
+    --id-radio: .9rem;
+    --id-radio-campo: .9rem;
+    --id-radio-tarjeta: 1.5rem;
+    --id-barra: #fff;
+    --id-barra-linea: 4px solid var(--mwz-primary);
+    --id-boton-alto: 3rem;
+}
