@@ -28,6 +28,10 @@
     <link rel="stylesheet" href="~/css/identidad.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+    @if (Context.Request.Path.StartsWithSegments("/Manual"))
+    {
+        <link rel="stylesheet" href="~/css/manual-viewer.css" asp-append-version="true" />
+    }
 }
 @section Brand {
     <partial name="_Brand" model="settings" />
@@ -40,8 +44,13 @@
         </button>
         <ul class="dropdown-menu dropdown-menu-end shadow-sm">
             <li>
+                <a class="dropdown-item" asp-controller="Manual" asp-action="Index">
+                    <i class="bi bi-book me-2" aria-hidden="true"></i>Manual de uso (ver / descargar)
+                </a>
+            </li>
+            <li>
                 <a class="dropdown-item" href="~/docs/QuickLinks-Guia-de-uso.pptx" download data-mwz-descarga>
-                    <i class="bi bi-file-earmark-slides me-2" aria-hidden="true"></i>Guía de uso (PowerPoint)
+                    <i class="bi bi-file-earmark-slides me-2" aria-hidden="true"></i>Descargar guía (PowerPoint)
                 </a>
             </li>
             <li><hr class="dropdown-divider" /></li>

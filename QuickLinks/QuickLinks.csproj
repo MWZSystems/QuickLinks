@@ -24,6 +24,7 @@
       por lo que las imágenes subidas directamente en el servidor no se borran.
     -->
     <Content Include="App_Data\media\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    <Content Include="Resources\Manual\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

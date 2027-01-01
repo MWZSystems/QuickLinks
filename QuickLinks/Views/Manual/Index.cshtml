@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Manual de uso";
+}
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <div>
+            <div class="text-uppercase small fw-semibold text-secondary">Guía de QuickLinks</div>
+            <h1 class="h3 mb-1">Manual de uso</h1>
+            <p class="text-secondary mb-0">Consúltalo aquí mismo en pantalla o descárgalo en PowerPoint o PDF.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/Manual/Archivo" class="btn btn-success" data-mwz-descarga download><i class="bi bi-file-earmark-slides me-1" aria-hidden="true"></i>Descargar PowerPoint</a>
+            <a href="/Manual/Archivo?formato=pdf&amp;descargar=true" class="btn btn-primary" data-mwz-descarga download><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Descargar PDF</a>
+            <button type="button" class="btn btn-outline-secondary" data-pdf-completa><i class="bi bi-arrows-fullscreen me-1" aria-hidden="true"></i>Pantalla completa</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-house me-1" aria-hidden="true"></i>Volver al portal</a>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="pdf-pantalla" data-pdf-pantalla>
+                <div class="mwz-manual-frame pdf-view" data-pdf="/Manual/Archivo?formato=pdf" data-pdf-page="Lámina" data-pdf-error="No se pudo mostrar el manual. Recarga la página o descárgalo con los botones de arriba." tabindex="0" role="document" aria-label="Manual de uso de QuickLinks">
+                    <p class="text-secondary m-3" data-pdf-status>Cargando el manual…</p>
+                </div>
+                <button type="button" class="btn btn-secondary pdf-salir" data-pdf-salir><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Salir</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script type="module" src="~/js/pdf-viewer.js" asp-append-version="true"></script>
+}

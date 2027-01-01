@@ -58,12 +58,22 @@
             ]
         },
         new("Administración", "", "gear") { Children = adminChildren },
-        new("Ir al portal", Url.Action("Index", "Home")!, "house") { SeparatorBefore = true },
-        new("Guía de uso", "~/docs/QuickLinks-Guia-de-uso.pptx", "file-earmark-slides")
+        new("Ayuda", "", "book")
         {
-            Download = true,
-            Hint = "Presentación con capturas para usuarios y administradores"
-        }
+            Children =
+            [
+                new("Manual de uso", Url.Action("Index", "Manual")!, "book", controller == "Manual")
+                {
+                    Hint = "Consultar en pantalla o descargar en PDF y PowerPoint"
+                },
+                new("Descargar PowerPoint", "~/docs/QuickLinks-Guia-de-uso.pptx", "file-earmark-slides")
+                {
+                    Download = true,
+                    Hint = "Presentación con capturas para usuarios y administradores"
+                }
+            ]
+        },
+        new("Ir al portal", Url.Action("Index", "Home")!, "house") { SeparatorBefore = true }
     };
 
     ViewData[MwzShell.ViewDataKey] = new MwzShell
