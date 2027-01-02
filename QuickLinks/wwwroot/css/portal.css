@@ -577,6 +577,20 @@ html:has(.ql-dialog[open]) {
   white-space: pre-line;
 }
 
+.details-manual-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-weight: 600;
+  color: var(--ql-primary);
+  text-decoration: none;
+}
+
+.details-manual-link:hover,
+.details-manual-link:focus-visible {
+  text-decoration: underline;
+}
+
 .maintenance-icon {
   color: var(--ql-primary);
   font-size: 4rem;

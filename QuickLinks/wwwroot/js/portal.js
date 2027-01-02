@@ -238,7 +238,50 @@
     // ---------- Detalle y fijadas ----------
     const detailsModalEl = document.getElementById('details-modal');
     const pinButton = detailsModalEl.querySelector('[data-pin-toggle]');
+    const manualButton = detailsModalEl.querySelector('[data-manual-app]');
     const openButton = detailsModalEl.querySelector('[data-open-app]');
+
+    function safeManualUrl(raw) {
+        if (!raw) {
+            return null;
+        }
+        const trimmed = raw.trim();
+        if (!/^(https?:\/\/|\/)/i.test(trimmed)) {
+            return null;
+        }
+        try {
+            const parsed = new URL(trimmed, location.origin);
+            return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function renderUserManual(target, raw) {
+        const href = safeManualUrl(raw);
+        if (href) {
+            const link = document.createElement('a');
+            link.href = href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'details-manual-link';
+            const icon = document.createElement('i');
+            icon.className = 'bi bi-box-arrow-up-right ms-1';
+            icon.setAttribute('aria-hidden', 'true');
+            link.replaceChildren('Abrir manual de usuario', icon);
+            target.replaceChildren(link);
+            if (manualButton) {
+                manualButton.href = href;
+                manualButton.hidden = false;
+            }
+        } else {
+            target.textContent = raw || 'No especificado';
+            if (manualButton) {
+                manualButton.removeAttribute('href');
+                manualButton.hidden = true;
+            }
+        }
+    }
 
     function renderPinButton(appId) {
         const pinned = cookies.getIds(PINNED).includes(appId);
@@ -301,7 +344,7 @@
             const field = name => detailsModalEl.querySelector(`[data-field="${name}"]`);
             field('description').textContent = app.description || 'Sin descripción.';
             field('sme').textContent = app.sme || 'No especificado';
-            field('userManual').textContent = app.userManual || 'No especificado';
+            renderUserManual(field('userManual'), app.userManual);
             field('version').textContent = app.version || 'No especificada';
             openButton.href = app.link;
             openButton.dataset.appId = String(app.id);
